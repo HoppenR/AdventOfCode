@@ -1,0 +1,12 @@
+use lang.bs;
+
+optional delimiter = SDelimiter;
+required delimiter = SRequiredDelimiter;
+
+SExpr => pipeSortBy(pos, block, src, key, false) : SExpr(block) src, "|>", "sortBy" #keyword, SExpr@ key, "asc" #keyword;
+SExpr => pipeSortBy(pos, block, src, key, true) : SExpr(block) src, "|>", "sortBy" #keyword, SExpr@ key, "desc" #keyword;
+
+SExpr => pipeTally(pos, block, src) : SExpr(block) src, "|>", "tally" #keyword;
+SExpr => pipeKeys(pos, block, src) : SExpr(block) src, "|>", "keys" #keyword;
+SExpr => pipeTake(pos, block, src, n) : SExpr(block) src, "|>", "take" #keyword, SExpr(block) n;
+SExpr => pipeProduct(pos, block, src) : SExpr(block) src, "|>", "product" #keyword;

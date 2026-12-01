@@ -1,0 +1,112 @@
+use core:io;
+use core:lang;
+use lang:bs;
+use lang:bs:macro;
+use http;
+
+Str userAgent() { "storm-aoc (github.com/HoppenR)"; }
+
+class InputError extends Exception {
+    Str text;
+
+    init(Str text) {
+        init { text = text; }
+    }
+
+    void message(StrBuf to) : override {
+        to << text;
+    }
+}
+
+// The input file, downloaded first if it's missing.
+// The session cookie is read from .session in the year's directory
+Url inputFile(Str path, Str year, Str day) {
+    Url file = parsePath(path);
+    if (file.exists)
+        return file;
+    if (year.empty | day.empty)
+        throw InputError("${path} is missing, and the year and day aren't known from the directories");
+
+    Url session = file.parent.parent / ".session";
+    unless (session.exists)
+        throw InputError("${path} is missing; to download it, put your session cookie in ${session}");
+
+    download("adventofcode.com", [year, "day", day, "input"], session.readAllText.trimWhitespace, file);
+    file;
+}
+
+void download(Str host, Str[] parts, Str session, Url to) {
+    Url url = httpsUrl(host);
+    for (part in parts)
+        url = url / part;
+
+    Request request(Method:GET, Version:HTTP_1_1, url);
+    request.cookies.put("session", session);
+    request.header("User-Agent") = userAgent();
+
+    Client client;
+    var result = client.rawRequest(host, true, request);
+    Str body = readText(result).readAll;
+    result.close();
+
+    Utf8Output out(to.write);
+    out.write(body);
+    out.flush();
+    out.close();
+}
+
+TextInput readInput(Str path, Str year, Str day) {
+    readText(inputFile(path, year, day));
+}
+
+Int[] readInts(Str path, Str year, Str day) {
+    Int[] lines;
+    TextInput in = readInput(path, year, day);
+    while (in.more) {
+        Str line = in.readLine.trimWhitespace;
+        if (line.any)
+            lines << line.toInt;
+    }
+    return lines;
+}
+
+Str[] inputLocation(SStr name) on Compiler {
+    unless (file = name.pos.file)
+        throw SyntaxError(name.pos, "input: the source file is unknown");
+    Url dayDir = file.parent.parent;
+    Str day = "";
+    Str year = "";
+    try {
+        if (dayDir.name.startsWith("day")) {
+            day = dayDir.name.cut(dayDir.name.begin + 3).toNat.toS;
+            year = dayDir.parent.name.toNat.toS;
+        }
+    } catch (Exception e) {
+        day = "";
+        year = "";
+    }
+    [(dayDir / name.v).format, year, day];
+}
+
+// `input input`
+Expr inputExpr(Block block, SStr name) on Compiler {
+    Str[] at = inputLocation(name);
+    pattern(block) {
+        aoc:lang:readInput(${StrLiteral(name.pos, at[0])}, ${StrLiteral(name.pos, at[1])}, ${StrLiteral(name.pos, at[2])}).readAll;
+    };
+}
+
+// `inputInts input`
+Expr inputListExpr(Block block, SStr name) on Compiler {
+    Str[] at = inputLocation(name);
+    pattern(block) {
+        aoc:lang:readInts(${StrLiteral(name.pos, at[0])}, ${StrLiteral(name.pos, at[1])}, ${StrLiteral(name.pos, at[2])});
+    };
+}
+
+// `part 1 = value;`
+Expr partStmt(SrcPos pos, Block block, Str part, Expr value) on Compiler {
+    pattern(block) {
+        print("Part " + ${StrLiteral(pos, part)} + ": " + ${value}.toS);
+    };
+}

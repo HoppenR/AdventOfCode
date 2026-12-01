@@ -1,0 +1,15 @@
+use aoc:lang;
+
+void solve(Int[] input) {
+	var counts = input |> tally;
+	part 1 = counts |> keys |> sortBy counts[it] desc |> take 3 |> product;
+	part 2 = counts |> keys |> sortBy counts[it] asc |> take 3 |> product;
+}
+
+void example() {
+	solve([57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]);
+}
+
+void main() {
+	solve(inputInts input);
+}

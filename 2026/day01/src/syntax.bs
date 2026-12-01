@@ -1,0 +1,100 @@
+use core:lang;
+use lang:bs;
+use lang:bs:macro;
+
+Value[] typeParams(SrcPos pos, Expr src, Nat count, Str what) on Compiler {
+	Value t = src.result.type.asRef(false);
+	if (type = t.type) {
+		if (type.params.count == count)
+			return type.params;
+	}
+	throw SyntaxError(pos, "|>: expected ${what}, got ${t}");
+}
+
+Value elemOf(SrcPos pos, Expr src) on Compiler {
+	Value elem = typeParams(pos, src, 1, "an array")[0];
+	if (wrapArray(elem) != src.result.type.asRef(false))
+		throw SyntaxError(pos, "|>: expected an array, got ${src.result.type}");
+	elem;
+}
+
+// `xs |> tally`: how many times each value occurs, as `T->Nat`
+Expr pipeTally(SrcPos pos, Block block, Expr src) on Compiler {
+	unless (elemType = elemOf(pos, src).type)
+		throw SyntaxError(pos, "|> tally: unknown element type");
+	pattern(block) {
+		${elemType}->Nat counts;
+		for (x in ${src})
+			counts[x]++;
+		counts;
+	};
+}
+
+// `m |> keys`
+Expr pipeKeys(SrcPos pos, Block block, Expr src) on Compiler {
+	ExprBlock outer(pos, block);
+    Value keyType = typeParams(pos, src, 2, "a map")[0];
+	Var out(outer, wrapArray(keyType), SStr("_out", pos), Actuals());
+	outer.add(out);
+	outer.add(pattern(outer) { for (k, v in ${src}) _out << k; _out; });
+	outer;
+}
+
+// `xs |> sortBy key desc` and `xs |> sortBy key asc`
+Expr pipeSortBy(SrcPos pos, Block block, Expr src, SExpr key, Bool desc) on Compiler {
+	Value elem = elemOf(pos, src);
+	ExprBlock outer(pos, block);
+	Var items(outer, wrapArray(elem), SStr("_items", pos), Actuals());
+	outer.add(items);
+	Var out(outer, wrapArray(elem), SStr("_out", pos), Actuals());
+	outer.add(out);
+	RangeFor loop(pos, outer, SStr("it", pos), src);
+	Expr k = key.transform(loop);
+	Var keys(outer, wrapArray(k.result.type.asRef(false)), SStr("_keys", pos), Actuals());
+	outer.add(keys);
+	loop.body(pattern(loop) {
+		_items << it;
+		_keys << ${k};
+	});
+	outer.add(loop);
+
+    Expr compare = if (desc) {
+        pattern(outer) { (Nat a, Nat b) => _keys[a] > _keys[b]; };
+    } else {
+        pattern(outer) { (Nat a, Nat b) => _keys[a] < _keys[b]; };
+    };
+    outer.add(pattern(outer) {
+        Nat[] order;
+        for (Nat i = 0; i < _keys.count; i++)
+            order << i;
+        order.sort(${compare});
+        for (i in order)
+            _out << _items[i];
+        _out;
+    });
+	outer;
+}
+
+// `xs |> take n`
+Expr pipeTake(SrcPos pos, Block block, Expr src, Expr n) on Compiler {
+	ExprBlock outer(pos, block);
+	Var out(outer, wrapArray(elemOf(pos, src)), SStr("_out", pos), Actuals());
+	outer.add(out);
+	outer.add(pattern(outer) {
+		var from = ${src};
+		Nat n = ${n};
+		for (Nat i = 0; i < n & i < from.count; i++)
+			_out << from[i];
+		_out;
+	});
+	outer;
+}
+
+// `xs |> product`
+Expr pipeProduct(SrcPos pos, Block block, Expr src) on Compiler {
+	ExprBlock outer(pos, block);
+	Var acc(outer, elemOf(pos, src), SStr("_acc", pos), Actuals());
+	outer.add(acc);
+	outer.add(pattern(outer) { _acc = 1; for (x in ${src}) _acc *= x; _acc; });
+	outer;
+}

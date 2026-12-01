@@ -8,6 +8,7 @@ Clicking a star takes you to the solution
 <table>
  <tr>
   <th></th>
+  <th>'26</th>
   <th>'24</th>
   <th>'23</th>
   <th>'22</th>
@@ -21,6 +22,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>1</td>
+  <td><a href=2026/day01><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2024/day01><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2023/day01><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day01><img src="goldstar.png" width=16 height=16></a></td>
@@ -34,6 +36,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>2</td>
+  <td></td>
   <td><a href=2024/day02><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2023/day02><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day02><img src="goldstar.png" width=16 height=16></a></td>
@@ -47,6 +50,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>3</td>
+  <td></td>
   <td><a href=2024/day03><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2023/day03><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day03><img src="goldstar.png" width=16 height=16></a></td>
@@ -61,6 +65,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>4</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day04><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day04><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day04><img src="goldstar.png" width=16 height=16></a></td>
@@ -73,6 +78,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>5</td>
+  <td></td>
   <td><a href=2024/day05><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2023/day05><img src="silverstar.png" width=16 height=16></a></td>
   <td><a href=2022/day05><img src="goldstar.png" width=16 height=16></a></td>
@@ -87,6 +93,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>6</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day06><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day06><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day06><img src="goldstar.png" width=16 height=16></a></td>
@@ -99,6 +106,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>7</td>
+  <td></td>
   <td><a href=2024/day07><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2023/day07><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day07><img src="goldstar.png" width=16 height=16></a></td>
@@ -113,6 +121,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>8</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day08><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day08><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day08><img src="goldstar.png" width=16 height=16></a></td>
@@ -125,6 +134,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>9</td>
+  <td></td>
   <td><a href=2024/day09><img src="silverstar.png" width=16 height=16></a></td>
   <td><a href=2023/day09><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day09><img src="goldstar.png" width=16 height=16></a></td>
@@ -139,6 +149,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>10</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day10><img src="silverstar.png" width=16 height=16></a></td>
   <td><a href=2022/day10><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day10><img src="goldstar.png" width=16 height=16></a></td>
@@ -151,6 +162,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>11</td>
+  <td></td>
   <td></td>
   <td><a href=2023/day11><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day11><img src="goldstar.png" width=16 height=16></a></td>
@@ -165,6 +177,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>12</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day12><img src="silverstar.png" width=16 height=16></a></td>
   <td><a href=2022/day12><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day12><img src="goldstar.png" width=16 height=16></a></td>
@@ -177,6 +190,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>13</td>
+  <td></td>
   <td></td>
   <td><a href=2023/day13><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2022/day13><img src="goldstar.png" width=16 height=16></a></td>
@@ -191,6 +205,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>14</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day14><img src="silverstar.png" width=16 height=16></a></td>
   <td><a href=2022/day14><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day14><img src="goldstar.png" width=16 height=16></a></td>
@@ -204,6 +219,7 @@ Clicking a star takes you to the solution
  <tr>
   <td>15</td>
   <td></td>
+  <td></td>
   <td><a href=2023/day15><img src="silverstar.png" width=16 height=16></a></td>
   <td><a href=2022/day15><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day15><img src="goldstar.png" width=16 height=16></a></td>
@@ -216,6 +232,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>16</td>
+  <td></td>
   <td></td>
   <td><a href=2023/day16><img src="silverstar.png" width=16 height=16></a></td>
   <td></td>
@@ -231,6 +248,7 @@ Clicking a star takes you to the solution
   <td>17</td>
   <td></td>
   <td></td>
+  <td></td>
   <td><a href=2022/day17><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2021/day17><img src="goldstar.png" width=16 height=16></a></td>
   <td><a href=2020/day17><img src="goldstar.png" width=16 height=16></a></td>
@@ -242,6 +260,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>18</td>
+  <td></td>
   <td></td>
   <td></td>
   <td><a href=2022/day18><img src="goldstar.png" width=16 height=16></a></td>
@@ -259,6 +278,7 @@ Clicking a star takes you to the solution
   <td></td>
   <td></td>
   <td></td>
+  <td></td>
   <td><a href=2020/day19><img src="silverstar.png" width=16 height=16></a></td>
   <td></td>
   <td></td>
@@ -268,6 +288,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>20</td>
+  <td></td>
   <td></td>
   <td></td>
   <td></td>
@@ -281,6 +302,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>21</td>
+  <td></td>
   <td></td>
   <td></td>
   <td></td>
@@ -298,6 +320,7 @@ Clicking a star takes you to the solution
   <td></td>
   <td></td>
   <td></td>
+  <td></td>
   <td><a href=2020/day22><img src="silverstar.png" width=16 height=16></a></td>
   <td></td>
   <td></td>
@@ -307,6 +330,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>23</td>
+  <td></td>
   <td></td>
   <td></td>
   <td></td>
@@ -324,6 +348,7 @@ Clicking a star takes you to the solution
   <td></td>
   <td></td>
   <td></td>
+  <td></td>
   <td><a href=2020/day24><img src="goldstar.png" width=16 height=16></a></td>
   <td></td>
   <td></td>
@@ -333,6 +358,7 @@ Clicking a star takes you to the solution
  </tr>
  <tr>
   <td>25</td>
+  <td></td>
   <td></td>
   <td></td>
   <td></td>
@@ -350,6 +376,7 @@ Clicking a star takes you to the solution
 
 <table>
  <tr>
+  <th>2026</th>
   <th>2024</th>
   <th>2023</th>
   <th>2022</th>
@@ -362,6 +389,7 @@ Clicking a star takes you to the solution
   <th>2015</th>
  </tr>
  <tr>
+  <td>storm</td>
   <td>haskell</td>
   <td>ocaml</td>
   <td>rust</td>

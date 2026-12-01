@@ -1,0 +1,13 @@
+use lang.bs;
+
+optional delimiter = SDelimiter;
+required delimiter = SRequiredDelimiter;
+
+// `input input`: the text of day{n}/input
+SAtom => inputExpr(block, name) : "input" #keyword ~ SName name #varName;
+
+// `input input`: the text of day{n}/input as a list of ints
+SAtom => inputListExpr(block, name) : "inputInts" #keyword ~ SName name #varName;
+
+// `part 1 = <expression>;` prints "Part 1: <value>"
+SStmt => partStmt(pos, block, part, value) : "part" #keyword ~ "[0-9]+" part #constant, "=", SExpr(block) value, ";";
