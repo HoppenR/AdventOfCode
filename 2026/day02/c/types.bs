@@ -1,0 +1,13 @@
+use core:lang;
+
+SrcName name(SrcPos pos, Str[] names) on Compiler {
+    SrcName n(pos);
+    for (name in names) {
+        n.add(name);
+    }
+    n;
+}
+
+SrcName cInt(SrcPos pos) on Compiler { name(pos, ["core", "Int"]); }
+SrcName cChar(SrcPos pos) on Compiler { name(pos, ["core", "Char"]); }
+SrcName cPtr(SrcPos pos) on Compiler { name(pos, ["CharPtr"]); }

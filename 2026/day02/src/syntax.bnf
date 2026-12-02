@@ -1,0 +1,29 @@
+use lang.bs;
+use core.lang;
+use aoc.day02.c;
+
+optional delimiter = SDelimiter;
+required delimiter = SRequiredDelimiter;
+
+SType => cInt(pos) : "int" #typeName;
+SType => cChar(pos) : "char" #typeName;
+SrcName SPtrType();
+SPtrType => cPtr(pos) : "char" #typeName, "\*";
+SType => t : SPtrType t;
+SExpr => Var(block, t, name, init) : SPtrType t, SName name #varName, "=", SExpr(block) init;
+
+// Inject call to truthy() in for loop definitions
+SForInner[10] => For(pos, block) : SCTruth(me) -> test, ";", SExpr(me) -> update, ")", SStmt(me) -> body;
+Expr SCTruth(Block block);
+SCTruth => truthy(block, e) : SExpr(block) e;
+
+SAtom => mallocWorld(pos, block) : "malloc" #fnName, "(", "infinite" #constant, ")";
+SStmt => memsetWorld(pos, block, world, pattern) : "memset" #fnName, "(", SExpr(block) world, ",", SExpr(block) pattern, ",", "infinite" #constant, ")", ";";
+SStmt => freeWorld(pos, block, world) : "free" #fnName, "(", SExpr(block) world, ")", ";";
+SAtom => deref(pos, block, ptr) : "\*", SAtom(block) ptr;
+
+SExpr[20] => cPrintf(pos, block, format, args) : "printf" #fnName, "(", SExpr(block) format, SPrintfArgs(block) args, ")";
+Array<Expr> SPrintfArgs(Block block);
+SPrintfArgs => Array<Expr>() : (",", SExpr(block) -> push,)*;
+
+SStmt => cQsort(pos, block, str, len, cmp) : "qsort" #fnName, "(", SName str #varName, ",", "strlen" #fnName, "(", SName len #varName, ")", ",", "sizeof" #keyword, "(", "char" #typeName, ")", ",", SName cmp #fnName, ")", ";";

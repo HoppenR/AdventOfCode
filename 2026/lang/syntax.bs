@@ -24,6 +24,7 @@ Url inputFile(Str path, Str year, Str day) {
     Url file = parsePath(path);
     if (file.exists)
         return file;
+
     if (year.empty | day.empty)
         throw InputError("${path} is missing, and the year and day aren't known from the directories");
 
@@ -40,12 +41,18 @@ void download(Str host, Str[] parts, Str session, Url to) {
     for (part in parts)
         url = url / part;
 
-    Request request(Method:GET, Version:HTTP_1_1, url);
+    Request request(Method:GET, Version:HTTP_1_0, url);
     request.cookies.put("session", session);
     request.header("User-Agent") = userAgent();
 
     Client client;
     var result = client.rawRequest(host, true, request);
+    Status status = result.response.status;
+
+    if (status != Status:OK) {
+        throw InputError("Couldn't download ${url}: ${status.v} ${status}");
+    }
+
     Str body = readText(result).readAll;
     result.close();
 

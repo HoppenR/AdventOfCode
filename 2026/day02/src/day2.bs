@@ -1,0 +1,51 @@
+use aoc:lang;
+
+// Day 2: C, as written by someone who has never heard of %.
+
+int naive(char *keys) {
+    char *world = malloc(infinite);
+    memset(world, "roygbv", infinite);
+
+    char *ptr = world;
+    int steps = 0;
+    for (char *k = keys; *k; k++) {
+        if (*k == '\n')
+            continue;
+        do {
+            ptr++;
+            steps++;
+        } while (*ptr != *k);
+    }
+    free(world);
+    return steps;
+}
+
+int back(char c) {
+    int i = 0;
+    for (char *k = "rvbgyo"; *k; k++) {
+        if (*k == c)
+            return i;
+        i++;
+    }
+    return 6;
+}
+
+int furthest(char a, char b) {
+    return back(a) - back(b);
+}
+
+int naiveSorted(char *keys) {
+    qsort(keys, strlen(keys), sizeof(char), furthest);
+    return naive(keys);
+}
+
+void example() {
+    printf("%d %d %d %d\n", naive("obbvb"), naive("roygbv"), naive("vbgyor"), naive("vvvvvv"));
+    printf("%d %d %d\n", naiveSorted("vrvbvg"), naiveSorted("groovyyoyo"), naiveSorted("roygbvroygbvroygbv"));
+}
+
+int main() {
+    printf("Part 1: %d\n", naive(input input));
+    printf("Part 2: %d\n", naiveSorted(input input));
+    return 0;
+}

@@ -1,0 +1,154 @@
+use core:lang;
+use core:io;
+use lang:bs;
+use lang:bs:macro;
+use aoc:day02:c;
+
+// ---------------------------------------------------------------------------
+// Code implementation
+// ---------------------------------------------------------------------------
+
+class Memory {
+    Char at(Word pos) : abstract;
+}
+
+class StrMemory extends Memory {
+    Char[] chars;
+
+    init(Str text) {
+        init {}
+        for (c in text)
+            chars << c;
+    }
+
+    Char at(Word pos) : override {
+        if (pos >= chars.count.word)
+            return Char(0);
+        chars[pos.nat];
+    }
+}
+
+class World extends Memory {
+    Char[] pattern;
+    Char->Nat offset;
+
+    void memset(Str text) {
+        pattern.clear();
+        offset.clear();
+        for (c in text) {
+            offset.put(c, pattern.count);
+            pattern << c;
+        }
+    }
+
+    void free() {
+        pattern.clear();
+        offset.clear();
+    }
+
+    Char at(Word pos) : override {
+        pattern[(pos % pattern.count.word).nat];
+    }
+
+    Nat walk(Word from, Char c) {
+        Nat to = offset[c];
+        Nat period = pattern.count;
+        Nat here = (from % period.word).nat;
+        (to + period - here - 1) % period + 1;
+    }
+}
+
+value CharPtr {
+    Memory mem;
+    Word pos;
+
+    init(Memory mem) {
+        init { mem = mem; }
+    }
+
+    cast(Str text) {
+        init { mem = StrMemory(text); }
+    }
+
+    CharPtr *++() {
+        CharPtr old = this;
+        pos++;
+        old;
+    }
+
+    World world() {
+        if (w = mem as World)
+            return w;
+        throw InternalError("not a pointer into a malloc'd world");
+    }
+}
+
+Char deref(CharPtr p) { p.mem.at(p.pos); }
+
+Bool truthy(Bool b) { b; }
+Bool truthy(Char c) { c.codepoint != 0; }
+
+void formatPrint(Str format, Str[] args) {
+    Nat next = 0;
+    var i = format.begin;
+    while (i != format.end) {
+        if (i.v == '%') {
+            i++;
+            stdOut.write(args[next++]);
+        } else {
+            stdOut.write(i.v);
+        }
+        i++;
+    }
+    stdOut.flush();
+}
+
+CharPtr sortChars(CharPtr keys, fn(Char, Char)->Int cmp) {
+    Char[] chars;
+    for (Word i = keys.pos; keys.mem.at(i).codepoint != 0; i++)
+        chars << keys.mem.at(i);
+    chars.sort((Char a, Char b) => cmp.call(a, b) < 0);
+    StrBuf out;
+    for (c in chars)
+        out << c;
+    CharPtr(out.toS);
+}
+
+// ---------------------------------------------------------------------------
+// Syntax
+// ---------------------------------------------------------------------------
+
+Expr truthy(Block block, Expr e) on Compiler {
+    pattern(block) { truthy(${e}); };
+}
+
+Expr mallocWorld(SrcPos pos, Block block) on Compiler {
+    pattern(block) { CharPtr(World()); };
+}
+
+Expr memsetWorld(SrcPos pos, Block block, Expr world, Expr text) on Compiler {
+    pattern(block) { ${world}.world.memset(${text}); };
+}
+
+Expr freeWorld(SrcPos pos, Block block, Expr world) on Compiler {
+    pattern(block) { ${world}.world.free(); };
+}
+
+Expr deref(SrcPos pos, Block block, Expr ptr) on Compiler {
+    pattern(block) { deref(${ptr}); };
+}
+
+Expr cPrintf(SrcPos pos, Block block, Expr format, Expr[] args) on Compiler {
+    Expr[] strs;
+    for (a in args)
+        strs << pattern(block) { ${a}.toS; };
+    pattern(block) { formatPrint(${format}, Str:[@strs]); };
+}
+
+Expr cQsort(SrcPos pos, Block block, SStr str, SStr len, SStr cmp) on Compiler {
+    SrcName name(cmp.pos);
+    name.add(cmp.v);
+    Expr fn = FnPtr(block, name, [cChar(pos), cChar(pos)]);
+    Expr s = namedExpr(block, str, Actuals());
+    pattern(block) { ${s} = sortChars(${s}, ${fn}); };
+}
