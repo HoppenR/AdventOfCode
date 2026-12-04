@@ -1,0 +1,182 @@
+use core:lang;
+use core:geometry;
+use lang:bs;
+use lang:bs:macro;
+
+// ---------------------------------------------------------------------------
+// Code implementation
+// ---------------------------------------------------------------------------
+
+class AngleRange {
+    Angle from;
+    Angle to;
+    Angle step;
+
+    init(Angle from, Angle to, Angle step) {
+        init {
+            from = from;
+            to = to;
+            step = step;
+        }
+    }
+
+    AngleIter iter() { AngleIter(this); }
+}
+
+class AngleIter {
+    AngleRange range;
+    Nat i;
+
+    init(AngleRange range) {
+        init { range = range; }
+    }
+
+    Heading? next() {
+        Float at = range.from.deg + i.float * range.step.deg;
+        if (at > range.to.deg - range.step.deg / 1000.0)
+            return null;
+        i++;
+        Heading(deg(at), range.step);
+    }
+}
+
+value Heading {
+    Angle angle;
+    Angle width;
+
+    init(Angle angle, Angle width) {
+        init {
+            angle = angle;
+            width = width;
+        }
+    }
+
+    void toS(StrBuf to) { to << angle; }
+}
+
+class Board {
+    Point[] cells;
+    Set<Long> filled;
+    Square[]? found;
+
+    init(Str text, Char c) {
+        init {}
+        Long x = 0;
+        Long y = 0;
+        for (ch in text) {
+            if (ch == '\n') {
+                x = 0;
+                y++;
+            } else {
+                if (ch == c) {
+                    cells << Point(x.float, y.float);
+                    filled.put(cellKey(x, y));
+                }
+                x++;
+            }
+        }
+    }
+
+    Bool has(Long x, Long y) { filled.has(cellKey(x, y)); }
+
+    Square[] squares() {
+        if (found)
+            return found;
+        Square[] out;
+        for (p in cells) {
+            for (q in cells) {
+                Long a = (q.x - p.x).long;
+                Long b = (q.y - p.y).long;
+                if (a < 1 | b < 0)
+                    continue;
+
+                if (has(p.x.long - b, p.y.long + a) & has(q.x.long - b, q.y.long + a))
+                    out << Square(atan(b.float / a.float), sqrt((a * a + b * b).float));
+            }
+        }
+        found = out;
+        out;
+    }
+}
+
+Long cellKey(Long x, Long y) { x * 1000000 + y; }
+
+value Square {
+    Angle orientation;
+    Float side;
+
+    init(Angle orientation, Float side) {
+        init {
+            orientation = orientation;
+            side = side;
+        }
+    }
+}
+
+class View {
+    Board board;
+    Angle at;
+    Angle tolerance;
+
+    Angle width;
+
+    init(Board board, Heading h) {
+        init {
+            board = board;
+            at = h.angle;
+            width = h.width;
+        }
+    }
+
+    init(Board board, Angle at) {
+        init {
+            board = board;
+            at = at;
+            width = deg(90);
+        }
+    }
+
+    View snap(Angle tolerance) {
+        this.tolerance = tolerance;
+        this;
+    }
+
+    Nat count() {
+        Nat n = 0;
+        for (s in board.squares) {
+            Float off = s.orientation.deg - at.deg;
+            off = off - 90.0 * ((off + 45.0) / 90.0).floor;
+            if (abs(off) > tolerance.deg)
+                continue;
+            // Nearer to another angle of the loop
+            if (off < -width.deg / 2.0 | off >= width.deg / 2.0)
+                continue;
+            n++;
+        }
+        n;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Syntax
+// ---------------------------------------------------------------------------
+
+Expr pipePoints(Block block, Expr src, Expr c) on Compiler {
+    pattern(block) { Board(${src}, ${c}); };
+}
+
+Expr pipeRotate(Block block, Expr src, Expr angle) on Compiler {
+    pattern(block) { View(${src}, ${angle}); };
+}
+
+Expr pipeSnap(Block block, Expr src, Expr tolerance) on Compiler {
+    pattern(block) { ${src}.snap(${tolerance}); };
+}
+
+Expr pipeSquares(SrcPos pos, Block block, Expr src) on Compiler {
+    pattern(block) { ${src}.count; };
+}
+
+Expr angleRange(Block block, Expr from, Expr to, Expr step) on Compiler {
+    pattern(block) { AngleRange(${from}, ${to}, ${step}); };
+}

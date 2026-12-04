@@ -1,0 +1,9 @@
+use core:lang;
+
+SrcName degreeSign(SStr sign) on Compiler {
+    SrcName n(sign.pos);
+    n.add("core");
+    n.add("geometry");
+    n.add("deg");
+    n;
+}

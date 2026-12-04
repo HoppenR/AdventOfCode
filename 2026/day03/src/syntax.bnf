@@ -1,0 +1,16 @@
+use lang.bs;
+use core.lang;
+use aoc.day03.deg;
+
+optional delimiter = SDelimiter;
+required delimiter = SRequiredDelimiter;
+
+SUnit => degreeSign(s) : "°"@ s;
+SName => s : "θ"@ s;
+
+SExpr => angleRange(block, from, to, step) : SAtom(block) from, "until" #keyword, SAtom(block) to, "step" #keyword, SAtom(block) step;
+
+SUnary => pipePoints(block, src, c) : SUnary(block) src, "|>", "points" #fnName, SAtom(block) c;
+SUnary => pipeRotate(block, src, angle) : SUnary(block) src, "|>", "rotate" #fnName, SAtom(block) angle;
+SUnary => pipeSnap(block, src, tolerance) : SUnary(block) src, "|>", "snap" #fnName, "±", SAtom(block) tolerance;
+SUnary => pipeSquares(pos, block, src) : SUnary(block) src, "|>", "squares" #fnName;

@@ -1,0 +1,24 @@
+use aoc:lang;
+use core:geometry;
+
+// Day 3: squares at any angle, of any size. We only need the boring ones.
+
+Nat squaresIn(Str grid, Angle degree) {
+    var points = grid |> points '#';
+
+    Nat count = 0;
+    for (θ in 0° until 90° step degree) {
+        count += points |> rotate θ |> snap ± 0.5° |> squares;
+    }
+    count;
+}
+
+void example() {
+    print(squaresIn("#####\n#####\n#####\n#####\n#####", 90°).toS);
+    print(squaresIn("#######\n#######\n#######\n#######\n#######\n#######\n#######", 1°).toS);
+}
+
+void main() {
+    part 1 = squaresIn(input input, 90°);
+    part 2 = squaresIn(input input, 1°);
+}
